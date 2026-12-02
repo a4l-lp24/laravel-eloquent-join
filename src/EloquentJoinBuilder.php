@@ -245,6 +245,7 @@ class EloquentJoinBuilder extends Builder
             $this->selected = true;
             $this->selectRaw($baseTable.'.*');
             $keys = is_array($basePrimaryKey) ? $basePrimaryKey : [$basePrimaryKey];
+            $keys = $baseModel->groupByKeys ?? (is_array($basePrimaryKey) ? $basePrimaryKey : [$basePrimaryKey]);
             foreach($keys AS $key){
                 $this->groupBy($baseTable.'.'.$key);
             }
